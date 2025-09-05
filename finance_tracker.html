@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Planner</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .progress-bar-custom {
+      height: 30px;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+    .progress-fill {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      transition: width 0.5s ease;
+    }
+    .recommendation-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .recommendation-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .expense-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #6366f1;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div class="container py-5">
+    <div class="card shadow-lg rounded-4">
+      <div class="card-body">
+
+        <!-- Header -->
+        <div class="text-center mb-5">
+          <h1 class="fw-bold text-dark">Personal Finance Planner</h1>
+          <p class="text-muted">Optimize your monthly budget with our smart allocation recommendations</p>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <!-- Income Input -->
+          <div class="col-12">
+            <div class="bg-light p-4 rounded-4">
+              <h2 class="fs-5 fw-semibold text-primary mb-3">Monthly Income</h2>
+              <div class="d-flex align-items-center border-bottom pb-2 mb-3">
+                <span class="fs-4 fw-bold me-2">$</span>
+                <input type="number" id="monthlyIncome" placeholder="Enter your monthly income"
+                  class="form-control border-0 fs-4 fw-bold">
+              </div>
+              <button id="calculateBtn" class="btn btn-primary w-100">Calculate Budget</button>
+            </div>
+          </div>
+
+          <!-- Allocation -->
+          <div class="col-12">
+            <div class="border p-4 rounded-4 bg-white">
+              <h2 class="fs-5 fw-semibold text-dark mb-3">Recommended Allocation</h2>
+              <p class="text-muted">Based on the 50/30/20 budgeting rule:</p>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between">
+                  <span class="fw-semibold text-warning">Necessities (50%)</span>
+                  <span id="necessitiesAmount" class="fw-bold">$0</span>
+                </div>
+                <div class="progress progress-bar-custom bg-warning-subtle">
+                  <div id="necessitiesProgress" class="progress-fill bg-warning" style="width: 0%">0%</div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between">
+                  <span class="fw-semibold text-purple">Wants (30%)</span>
+                  <span id="wantsAmount" class="fw-bold">$0</span>
+                </div>
+                <div class="progress progress-bar-custom bg-light">
+                  <div id="wantsProgress" class="progress-fill bg-secondary" style="width: 0%">0%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="d-flex justify-content-between">
+                  <span class="fw-semibold text-success">Savings (20%)</span>
+                  <span id="savingsAmount" class="fw-bold">$0</span>
+                </div>
+                <div class="progress progress-bar-custom bg-success-subtle">
+                  <div id="savingsProgress" class="progress-fill bg-success" style="width: 0%">0%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expense Buffer -->
+        <div class="mb-5">
+          <h2 class="fs-4 fw-bold text-dark mb-3">Monthly Expense Buffer</h2>
+          <p class="text-muted">Add your monthly expenses to calculate a recommended emergency buffer:</p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="border p-3 rounded-3 bg-white">
+                <label class="form-label small fw-semibold">Housing</label>
+                <input type="number" class="expense-input form-control" placeholder="$0">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border p-3 rounded-3 bg-white">
+                <label class="form-label small fw-semibold">Utilities</label>
+                <input type="number" class="expense-input form-control" placeholder="$0">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border p-3 rounded-3 bg-white">
+                <label class="form-label small fw-semibold">Food</label>
+                <input type="number" class="expense-input form-control" placeholder="$0">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border p-3 rounded-3 bg-white">
+                <label class="form-label small fw-semibold">Transport</label>
+                <input type="number" class="expense-input form-control" placeholder="$0">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border p-3 rounded-3 bg-white">
+                <label class="form-label small fw-semibold">Insurance</label>
+                <input type="number" class="expense-input form-control" placeholder="$0">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border p-3 rounded-3 bg-white">
+                <label class="form-label small fw-semibold">Other</label>
+                <input type="number" class="expense-input form-control" placeholder="$0">
+              </div>
+            </div>
+          </div>
+
+          <button id="calculateBufferBtn" class="btn btn-primary">Calculate Buffer</button>
+
+          <div id="bufferResult" class="mt-4 d-none">
+            <div class="bg-light p-4 rounded-3">
+              <h3 class="fs-5 fw-semibold text-primary">Recommended Emergency Buffer</h3>
+              <p class="text-muted">Based on your monthly expenses, we recommend maintaining:</p>
+              <p id="bufferAmount" class="fs-3 fw-bold text-primary">$0</p>
+              <p class="small text-muted">This represents 3-6 months of essential expenses for financial security.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendation Cards -->
+        <div class="row g-4 mb-5">
+          <div class="col-md-6">
+            <div class="recommendation-card border p-4 rounded-3 bg-white">
+              <h3 class="fs-6 fw-bold text-dark mb-3">Necessities Checklist</h3>
+              <ul class="list-unstyled text-muted">
+                <li>✔️ Housing (rent/mortgage)</li>
+                <li>✔️ Utilities (electricity, water, etc.)</li>
+                <li>✔️ Groceries (essential food items)</li>
+                <li>✔️ Healthcare/Insurance</li>
+                <li>✔️ Minimum loan payments</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="recommendation-card border p-4 rounded-3 bg-white">
+              <h3 class="fs-6 fw-bold text-dark mb-3">Savings Tips</h3>
+              <ul class="list-unstyled text-muted">
+                <li>💡 Pay yourself first - automate transfers</li>
+                <li>💡 Build a 3-6 month emergency fund</li>
+                <li>💡 Invest for retirement (401k/IRA)</li>
+                <li>💡 Consider high-yield savings accounts</li>
+                <li>💡 Take advantage of employer matches</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Summary -->
+        <div class="bg-success-subtle p-4 rounded-3">
+          <h2 class="fs-5 fw-semibold text-success mb-3">Budget Summary</h2>
+          <div class="row g-3 text-center">
+            <div class="col-md-4">
+              <div class="bg-white p-3 rounded-3">
+                <p class="small text-muted">Monthly Income</p>
+                <p id="summaryIncome" class="fs-3 fw-bold text-success">$0</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="bg-white p-3 rounded-3">
+                <p class="small text-muted">Left to Budget</p>
+                <p id="summaryLeft" class="fs-3 fw-bold text-primary">$0</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="bg-white p-3 rounded-3">
+                <p class="small text-muted">Buffer Fund Goal</p>
+                <p id="summaryBuffer" class="fs-3 fw-bold text-info">$0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const monthlyIncome = document.getElementById('monthlyIncome');
+      const calculateBtn = document.getElementById('calculateBtn');
+      const calculateBufferBtn = document.getElementById('calculateBufferBtn');
+      const bufferResult = document.getElementById('bufferResult');
+      const expenseInputs = document.querySelectorAll('.expense-input');
+
+      const necessitiesAmount = document.getElementById('necessitiesAmount');
+      const wantsAmount = document.getElementById('wantsAmount');
+      const savingsAmount = document.getElementById('savingsAmount');
+      const necessitiesProgress = document.getElementById('necessitiesProgress');
+      const wantsProgress = document.getElementById('wantsProgress');
+      const savingsProgress = document.getElementById('savingsProgress');
+
+      const summaryIncome = document.getElementById('summaryIncome');
+      const summaryLeft = document.getElementById('summaryLeft');
+      const summaryBuffer = document.getElementById('summaryBuffer');
+
+      calculateBtn.addEventListener('click', function () {
+        const income = parseFloat(monthlyIncome.value) || 0;
+        if (income <= 0) {
+          alert('Please enter a valid monthly income greater than 0');
+          return;
+        }
+        const necessities = income * 0.5;
+        const wants = income * 0.3;
+        const savings = income * 0.2;
+
+        necessitiesAmount.textContent = '$' + necessities.toFixed(2);
+        wantsAmount.textContent = '$' + wants.toFixed(2);
+        savingsAmount.textContent = '$' + savings.toFixed(2);
+
+        necessitiesProgress.style.width = '50%';
+        necessitiesProgress.textContent = '50%';
+        wantsProgress.style.width = '30%';
+        wantsProgress.textContent = '30%';
+        savingsProgress.style.width = '20%';
+        savingsProgress.textContent = '20%';
+
+        summaryIncome.textContent = '$' + income.toFixed(2);
+        summaryLeft.textContent = '$' + (income - (necessities + wants + savings)).toFixed(2);
+      });
+
+      calculateBufferBtn.addEventListener('click', function () {
+        let totalExpenses = 0;
+        expenseInputs.forEach(input => {
+          const value = parseFloat(input.value) || 0;
+          totalExpenses += value;
+        });
+        if (totalExpenses <= 0) {
+          alert('Please enter at least some monthly expenses');
+          return;
+        }
+        const buffer = totalExpenses * 6;
+        document.getElementById('bufferAmount').textContent = '$' + buffer.toFixed(2);
+        summaryBuffer.textContent = '$' + buffer.toFixed(2);
+        bufferResult.classList.remove('d-none');
+      });
+    });
+  </script>
+</body>
+</html>
